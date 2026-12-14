@@ -1,45 +1,99 @@
+{% endblock %}
 {% extends 'base.html' %}
 {% block title %}Productos{% endblock %}
 {% block content %}
 <div class="card">
-    <h2>Lista de Productos</h2>
-    <a href="{% url 'crear_producto' %}" class="btn btn-success">+ Nuevo Producto</a>
+
+    <!-- ENCABEZADO Y BOTONES -->
+    <div class="page-header">
+        <h2>Lista de Productos</h2>
+
+        <div class="actions no-print">
+
+            <a href="{% url 'crear_producto' %}"
+               class="btn btn-success">
+                + Nuevo Producto
+            </a>
+
+            <button type="button"
+                    class="btn btn-secondary btn-print"
+                    onclick="window.print()">
+                🖨️ Imprimir listado
+            </button>
+
+        </div>
+    </div>
+
+    <!-- ENCABEZADO SOLO PARA IMPRESIÓN -->
+    <div class="print-only">
+        <h1>EL TEMAZCAL</h1>
+        <h2>Catálogo de Productos</h2>
+        <p>Fecha de impresión: {% now "d/m/Y H:i" %}</p>
+        <hr>
+    </div>
+
+    <!-- TABLA DE PRODUCTOS -->
     <table class="tabla-imprimible">
+
         <thead>
-            <tr><th>ID</th><th>Nombre</th><th>Precio</th><th>Stock</th><th>Categoría</th><th>Activo</th><th>Acciones</th></tr>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Categoría</th>
+                <th>Activo</th>
+                <th class="no-print">Acciones</th>
+            </tr>
         </thead>
+
         <tbody>
+
             {% for producto in productos %}
+
             <tr>
                 <td>{{ producto.id }}</td>
                 <td>{{ producto.nombre }}</td>
                 <td>${{ producto.precio }}</td>
                 <td>{{ producto.stock }}</td>
                 <td>{{ producto.categoria.nombre }}</td>
-                <td>{% if producto.activo %}✅{% else %}❌{% endif %}</td>
+
                 <td>
-                    <a href="{% url 'editar_producto' producto.pk %}" class="btn btn-warning">Editar</a>
-                    <a href="{% url 'eliminar_producto' producto.pk %}" class="btn btn-danger">Eliminar</a>
+                    {% if producto.activo %}
+                        Sí
+                    {% else %}
+                        No
+                    {% endif %}
+                </td>
+
+                <td class="no-print">
+
+                    <a href="{% url 'editar_producto' producto.pk %}"
+                       class="btn btn-warning">
+                        Editar
+                    </a>
+
+                    <a href="{% url 'eliminar_producto' producto.pk %}"
+                       class="btn btn-danger">
+                        Eliminar
+                    </a>
+
                 </td>
             </tr>
+
             {% empty %}
-            <tr><td colspan="7">No hay productos registrados.</td></tr>
+
+            <tr>
+                <td colspan="7">
+                    No hay productos registrados.
+                </td>
+            </tr>
+
             {% endfor %}
+
         </tbody>
     </table>
-</div>
-<div class="page-header">
-    <h1>Productos</h1>
-    <div class="actions no-print">
-        <a href="{% url 'producto_create' %}" class="btn btn-primary">+ Nuevo</a>
-        <button type="button" class="btn btn-secondary" onclick="window.print()">
-            🖨 Imprimir
-        </button>
-    </div>
-</div>
-<div class="print-only">
-    <h2>Catálogo de Productos</h2>
-    <p>Generado el {% now "d/m/Y H:i" %} — Proyecto PEC</p>
+
 </div>
 
 {% endblock %}
