@@ -1,34 +1,56 @@
-{% extends 'base.html' %}
-{% block title %}Categorías{% endblock %}
 {% block content %}
-<div class="page-header">
-    <h1>Productos</h1>
-    <div class="actions no-print">
-        <a href="{% url 'producto_create' %}" class="btn btn-primary">+ Nuevo</a>
-        <button type="button" class="btn btn-secondary" onclick="window.print()">
-            🖨 Imprimir
+
+<div class="page-header no-print">
+    <h1>Categorías</h1>
+
+    <div class="actions">
+        <a href="{% url 'producto_create' %}" class="btn btn-primary">
+            + Nuevo
+        </a>
+
+        <button type="button" class="btn btn-secondary"
+                onclick="window.print()">
+            🖨️ Imprimir
         </button>
     </div>
 </div>
+
 <div class="print-only">
-    <h2>Catálogo de Productos</h2>
+    <h2>Catálogo de Categorías</h2>
     <p>Generado el {% now "d/m/Y H:i" %} — Proyecto PEC</p>
 </div>
+
+<div class="tabla-contenedor">
     <table class="tabla-imprimible">
         <thead>
-            <tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Acciones</th></tr>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th class="no-print">Acciones</th>
+            </tr>
         </thead>
+
         <tbody>
             {% for categoria in categorias %}
             <tr>
                 <td>{{ categoria.id }}</td>
                 <td>{{ categoria.nombre }}</td>
                 <td>{{ categoria.descripcion|default:"-" }}</td>
-                <td>
-                    <a href="{% url 'editar_categoria' categoria.pk %}" class="btn btn-warning">Editar</a>
-                    <a href="{% url 'eliminar_categoria' categoria.pk %}" class="btn btn-danger">Eliminar</a>
+
+                <td class="no-print">
+                    <a href="{% url 'editar_categoria' categoria.pk %}"
+                       class="btn btn-warning">
+                        Editar
+                    </a>
+
+                    <a href="{% url 'eliminar_categoria' categoria.pk %}"
+                       class="btn btn-danger">
+                        Eliminar
+                    </a>
                 </td>
             </tr>
+
             {% empty %}
             <tr>
                 <td colspan="4">
